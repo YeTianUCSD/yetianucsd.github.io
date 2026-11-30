@@ -74,8 +74,8 @@ main [id], #site-menu {
 
 .home-section {
   border-bottom: 1px solid var(--rule);
-  background-color: #e9f2f5;
-  background-image: linear-gradient(90deg, #edf4f6 5%, rgba(237, 244, 246, .98) 35%, rgba(237, 244, 246, .88) 58%, rgba(237, 244, 246, .12) 100%), url("../images/home_background_beach1.jpg");
+  background-color: #e2eff7;
+  background-image: linear-gradient(90deg, rgba(225, 239, 248, .97), rgba(225, 239, 248, .94) 23%, rgba(225, 239, 248, .82) 50%, rgba(225, 239, 248, .12) 100%), url("../images/home_background_beach1.jpg");
   background-position: center, right 67%;
   background-size: cover;
 }
@@ -93,7 +93,8 @@ main [id], #site-menu {
 }
 
 .portrait {
-  width: clamp(115px, 13vw, 154px);
+  flex: none;
+  width: clamp(128px, 14vw, 170px);
   height: auto;
   border: 3px solid #fff;
   border-radius: 5px;
@@ -226,8 +227,8 @@ main [id], #site-menu {
 @media (min-width: 992px) {
   .about-section .container, .news-section .container {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
-    column-gap: 34px;
+    grid-template-columns: minmax(11em, max-content) minmax(0, 1fr);
+    column-gap: 28px;
   }
   /* Bootstrap's clearfix would otherwise become an extra grid item. */
   .about-section .container::before, .about-section .container::after,
@@ -236,6 +237,7 @@ main [id], #site-menu {
   }
   .about-section h2 {
     grid-row: span 2;
+    white-space: nowrap;
   }
 }
 
@@ -651,7 +653,7 @@ main [id], #site-menu {
     padding-left: 20px;
   }
   .home-section {
-    background-image: linear-gradient(90deg, rgba(237,244,246,.99), rgba(237,244,246,.88) 77%, rgba(237,244,246,.65)), url("../images/home_background_beach1.jpg");
+    background-image: linear-gradient(90deg, rgba(225, 239, 248, .96), rgba(225, 239, 248, .86) 56%, rgba(225, 239, 248, .58)), url("../images/home_background_beach1.jpg");
   }
   .profile {
     align-items: flex-start;
@@ -660,7 +662,7 @@ main [id], #site-menu {
     padding-bottom: 26px;
   }
   .portrait {
-    width: clamp(72px, 19vw, 108px);
+    width: clamp(90px, 25vw, 132px);
   }
   .profile-info {
     min-width: 0;
@@ -722,6 +724,23 @@ main [id], #site-menu {
 }
 
 @media (max-width: 540px) {
+  .profile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 15px;
+  }
+  .portrait {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .profile-info {
+    display: contents;
+  }
+  .profile-links {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+  }
   .education-entry {
     grid-template-columns: 130px minmax(0, 1fr);
     grid-template-areas: "logo period" "school school";
@@ -745,5 +764,14 @@ main [id], #site-menu {
   }
   .publication-filter button {
     min-height: 38px;
+  }
+}
+
+@media (max-width: 420px) {
+  .profile-links {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-template-columns: subgrid;
+    column-gap: 15px;
   }
 }
